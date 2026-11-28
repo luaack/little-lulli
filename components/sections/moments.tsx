@@ -63,19 +63,17 @@ export function Moments() {
           <motion.div className="absolute inset-0" style={{ scale: videoScale }}>
             <video
               ref={videoRef}
-              className="size-full object-cover"
+              className="size-full object-cover object-[50%_45%]"
               muted
               loop
               playsInline
               preload="none"
-              poster="/momentos-poster.jpg"
-              aria-label="Bebê sorrindo, deitada em lençóis brancos, usando um laço rosado na cabeça"
+              poster="/bordado-poster.jpg"
+              aria-label="Mãos mostram uma cartela com presilhas ainda em desenho; na volta, as presilhas já estão bordadas com um bichinho, arco-íris e porquinhos"
             >
-              {/* Phones get a 720p cut: half the bytes and a lighter decode while the frame scales. */}
-              <source src="/momentos-720.webm" type="video/webm" media="(max-width: 767px)" />
-              <source src="/momentos-720.mp4" type="video/mp4" media="(max-width: 767px)" />
-              <source src="/momentos.webm" type="video/webm" />
-              <source src="/momentos.mp4" type="video/mp4" />
+              {/* Phones get a smaller cut: fewer bytes and a lighter decode while the frame scales. */}
+              <source src="/bordado-540.mp4" type="video/mp4" media="(max-width: 767px)" />
+              <source src="/bordado.mp4" type="video/mp4" />
             </video>
           </motion.div>
           <motion.div
