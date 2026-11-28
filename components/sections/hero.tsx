@@ -237,6 +237,7 @@ export function Hero() {
                     sizes="(min-width: 1024px) 18vw, 38vw"
                     className="object-cover object-[50%_78%]"
                     loading="eager"
+                    fetchPriority="high"
                   />
                 </div>
                 <div className="pointer-events-none absolute -inset-[7%] animate-spin-slow text-mint-deep" aria-hidden="true">
@@ -264,6 +265,8 @@ export function Hero() {
                       fill
                       sizes="(min-width: 1024px) 15vw, 33vw"
                       className="object-cover object-[50%_50%]"
+                      loading="eager"
+                      fetchPriority="high"
                     />
                   </div>
                   <p className="font-script mt-1 text-center text-[clamp(1.1rem,2.2vw,1.7rem)] leading-none text-rose-deep">

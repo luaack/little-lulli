@@ -13,6 +13,7 @@ import { useEffect, useRef, useState } from "react";
 import { BowMark } from "@/components/decor";
 import { InstagramIcon } from "@/components/icons";
 import { EASE_SILK, FadeIn, RevealText, useRange } from "@/components/motion";
+import { useIntro } from "@/components/providers";
 import { useIsDesktop } from "@/lib/hooks";
 import {
   INSTAGRAM_HANDLE,
@@ -33,6 +34,9 @@ function CollectionCard({
   progress: MotionValue<number>;
 }) {
   const imageX = useRange(progress, [0, 1], ["-3.5%", "3.5%"]);
+  // Card photos sit far below the fold; hold them back until the intro is over so
+  // they don't steal bandwidth from the hero photos on slow mobile connections.
+  const { done } = useIntro();
   const message = `Olá, Little Lulli! Me apaixonei pela coleção ${item.title} e gostaria de saber mais 🎀`;
 
   return (
@@ -61,14 +65,17 @@ function CollectionCard({
           )}
         >
           <motion.div className="absolute inset-y-0 -left-[5%] w-[110%]" style={{ x: imageX }}>
-            <Image
-              src={item.image}
-              alt={item.alt}
-              fill
-              sizes="(min-width: 1024px) 30vw, 82vw"
-              style={{ objectPosition: item.position }}
-              className="object-cover transition-transform duration-[1.4s] ease-[var(--ease-silk)] group-hover:scale-[1.06]"
-            />
+            {done ? (
+              <Image
+                src={item.image}
+                alt={item.alt}
+                fill
+                sizes="(min-width: 1024px) 30vw, 82vw"
+                fetchPriority="low"
+                style={{ objectPosition: item.position }}
+                className="object-cover transition-transform duration-[1.4s] ease-[var(--ease-silk)] group-hover:scale-[1.06]"
+              />
+            ) : null}
           </motion.div>
           <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-ink/45 to-transparent" />
           <span className="font-display absolute bottom-5 left-5 grid size-12 place-items-center rounded-full bg-linen/85 text-lg italic text-cocoa backdrop-blur md:bottom-6 md:left-6">
