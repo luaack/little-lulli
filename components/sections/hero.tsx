@@ -17,6 +17,7 @@ import { RotatingBadge } from "@/components/rotating-badge";
 import { WhatsAppIcon } from "@/components/icons";
 import { EASE_SILK, Magnetic, RevealText, StitchPath, useRange } from "@/components/motion";
 import { ScrollLink } from "@/components/scroll-link";
+import { useIsDesktop } from "@/lib/hooks";
 import { DEFAULT_WHATSAPP_MESSAGE, whatsappLink } from "@/lib/site";
 
 function useDepth(mx: MotionValue<number>, my: MotionValue<number>, depth: number) {
@@ -27,6 +28,7 @@ function useDepth(mx: MotionValue<number>, my: MotionValue<number>, depth: numbe
 
 export function Hero() {
   const { done } = useIntro();
+  const isDesktop = useIsDesktop();
   const ref = useRef<HTMLElement>(null);
 
   // Pointer parallax (desktop).
@@ -65,9 +67,9 @@ export function Hero() {
     >
       {/* Soft washes of colour */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-        <div className="absolute -right-[10%] -top-[20%] size-[60vw] max-h-[900px] max-w-[900px] rounded-full bg-blush/70 blur-[120px]" />
-        <div className="absolute -bottom-[25%] -left-[15%] size-[50vw] max-h-[760px] max-w-[760px] rounded-full bg-mint/25 blur-[120px]" />
-        <div className="absolute left-[35%] top-[30%] size-[30vw] rounded-full bg-gold/10 blur-[100px]" />
+        <div className="absolute -right-[10%] -top-[20%] size-[60vw] max-h-[900px] max-w-[900px] rounded-full glow [--glow:color-mix(in_oklab,var(--color-blush)_70%,transparent)]" />
+        <div className="absolute -bottom-[25%] -left-[15%] size-[50vw] max-h-[760px] max-w-[760px] rounded-full glow [--glow:color-mix(in_oklab,var(--color-mint)_25%,transparent)]" />
+        <div className="absolute left-[35%] top-[30%] size-[30vw] rounded-full glow [--glow:color-mix(in_oklab,var(--color-gold)_12%,transparent)]" />
       </div>
 
       <div className="mx-auto grid min-h-[100svh] max-w-7xl grid-cols-1 items-center gap-y-12 px-5 pb-16 pt-28 md:px-8 lg:grid-cols-12 lg:gap-x-6 lg:pb-24 lg:pt-28">
@@ -194,15 +196,27 @@ export function Hero() {
 
             {/* Main arch */}
             <motion.div style={{ ...mid, y: archY }} className="absolute left-[21%] top-0 w-[58%]">
+              {/* clip-path can't be composited (Safari repaints it every frame), so phones get a transform/opacity reveal */}
               <motion.div
+                key={isDesktop ? "d" : "m"}
                 className="arch relative aspect-[3/4.1] overflow-hidden bg-blush shadow-[0_40px_80px_-40px_rgba(58,38,34,0.55)]"
-                initial={{ clipPath: "inset(100% 0% 0% 0% round 999px 999px 28px 28px)" }}
-                animate={show ? { clipPath: "inset(0% 0% 0% 0% round 999px 999px 28px 28px)" } : undefined}
-                transition={{ duration: 1.5, delay: 0.3, ease: [0.76, 0, 0.24, 1] }}
+                initial={
+                  isDesktop
+                    ? { clipPath: "inset(100% 0% 0% 0% round 999px 999px 28px 28px)" }
+                    : { opacity: 0, y: 48, scale: 0.94 }
+                }
+                animate={
+                  show
+                    ? isDesktop
+                      ? { clipPath: "inset(0% 0% 0% 0% round 999px 999px 28px 28px)" }
+                      : { opacity: 1, y: 0, scale: 1 }
+                    : undefined
+                }
+                transition={{ duration: isDesktop ? 1.5 : 1.1, delay: 0.3, ease: isDesktop ? [0.76, 0, 0.24, 1] : EASE_SILK }}
               >
                 <motion.div
                   className="absolute inset-0"
-                  initial={{ scale: 1.35 }}
+                  initial={{ scale: isDesktop ? 1.35 : 1 }}
                   animate={show ? { scale: 1 } : undefined}
                   transition={{ duration: 2, delay: 0.3, ease: EASE_SILK }}
                 >
@@ -237,6 +251,7 @@ export function Hero() {
                     sizes="(min-width: 1024px) 18vw, 38vw"
                     className="object-cover object-[50%_78%]"
                     loading="eager"
+                    fetchPriority="high"
                   />
                 </div>
                 <div className="pointer-events-none absolute -inset-[7%] animate-spin-slow text-mint-deep" aria-hidden="true">
@@ -264,6 +279,8 @@ export function Hero() {
                       fill
                       sizes="(min-width: 1024px) 15vw, 33vw"
                       className="object-cover object-[50%_50%]"
+                      loading="eager"
+                      fetchPriority="high"
                     />
                   </div>
                   <p className="font-script mt-1 text-center text-[clamp(1.1rem,2.2vw,1.7rem)] leading-none text-rose-deep">

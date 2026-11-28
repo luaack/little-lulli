@@ -93,8 +93,8 @@ export function Testimonials() {
       className="relative isolate overflow-hidden rounded-t-[2.5rem] bg-ink py-24 text-linen [contain:paint] md:rounded-t-[4rem] md:py-36"
     >
       <div aria-hidden="true" className="grain pointer-events-none absolute inset-0 -z-10 opacity-[0.07] mix-blend-screen" />
-      <div aria-hidden="true" className="pointer-events-none absolute -right-40 top-10 -z-10 size-[40rem] rounded-full bg-rose-deep/25 blur-[140px]" />
-      <div aria-hidden="true" className="pointer-events-none absolute -left-40 bottom-0 -z-10 size-[30rem] rounded-full bg-mint/10 blur-[120px]" />
+      <div aria-hidden="true" className="pointer-events-none absolute -right-40 top-10 -z-10 size-[40rem] rounded-full glow [--glow:color-mix(in_oklab,var(--color-rose-deep)_25%,transparent)]" />
+      <div aria-hidden="true" className="pointer-events-none absolute -left-40 bottom-0 -z-10 size-[30rem] rounded-full glow [--glow:color-mix(in_oklab,var(--color-mint)_12%,transparent)]" />
 
       {/* Drifting bows */}
       <motion.div aria-hidden="true" style={{ y: floatA }} className="pointer-events-none absolute right-[8%] top-[18%] hidden w-24 rotate-12 md:block">
