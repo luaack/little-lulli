@@ -51,7 +51,7 @@ export function Atelier() {
 
   return (
     <section id="atelie" aria-labelledby="atelie-title" className="relative overflow-clip py-24 [contain:paint] md:py-36">
-      <div aria-hidden="true" className="pointer-events-none absolute -left-40 top-40 size-[36rem] rounded-full bg-blush/50 blur-[120px]" />
+      <div aria-hidden="true" className="pointer-events-none absolute -left-40 top-40 size-[36rem] rounded-full glow [--glow:color-mix(in_oklab,var(--color-blush)_50%,transparent)]" />
 
       <div className="relative mx-auto max-w-7xl px-5 md:px-8">
         {/* Header */}

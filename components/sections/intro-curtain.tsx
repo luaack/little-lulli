@@ -5,6 +5,7 @@ import { useEffect } from "react";
 import { useIntro } from "@/components/providers";
 import { BOW_VIEWBOX, bowPaths } from "@/components/decor";
 import { EASE_SILK } from "@/components/motion";
+import { useIsDesktop } from "@/lib/hooks";
 import { setScrollLocked } from "@/lib/smooth-scroll";
 
 /** Total intro length, measured from navigation start (not hydration). */
@@ -21,6 +22,7 @@ const letters = "Little Lulli".split("");
 
 export function IntroCurtain() {
   const { done, finish } = useIntro();
+  const isDesktop = useIsDesktop();
 
   useEffect(() => {
     const skip =
@@ -50,7 +52,7 @@ export function IntroCurtain() {
           aria-hidden="true"
           className="linen fixed inset-0 z-[150] grid touch-none place-items-center"
           initial={{ clipPath: "ellipse(160% 125% at 50% 0%)" }}
-          exit={{ clipPath: "ellipse(160% 0% at 50% 0%)" }}
+          exit={isDesktop ? { clipPath: "ellipse(160% 0% at 50% 0%)" } : { y: "-100%" }}
           transition={{ duration: 1, ease: [0.76, 0, 0.24, 1] }}
         >
           <motion.div

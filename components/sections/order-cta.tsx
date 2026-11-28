@@ -83,8 +83,8 @@ export function OrderCta() {
           transition={{ duration: 1.2, ease: EASE_SILK }}
         >
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-            <div className="absolute -left-20 -top-24 size-96 rounded-full bg-petal blur-3xl" />
-            <div className="absolute -bottom-32 -right-16 size-[28rem] rounded-full bg-mint/40 blur-3xl" />
+            <div className="absolute -left-20 -top-24 size-96 rounded-full glow [--glow:color-mix(in_oklab,var(--color-petal)_100%,transparent)]" />
+            <div className="absolute -bottom-32 -right-16 size-[28rem] rounded-full glow [--glow:color-mix(in_oklab,var(--color-mint)_40%,transparent)]" />
             <div className="stitch-border absolute inset-3 rounded-[2rem] text-rose-deep/40 md:inset-4 md:rounded-[3rem]" />
           </div>
 

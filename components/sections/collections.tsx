@@ -215,7 +215,7 @@ export function Collections() {
               viewport={{ once: true }}
               transition={{ duration: 1.1, ease: EASE_SILK }}
             >
-              <div className="pointer-events-none absolute -right-16 -top-16 size-64 rounded-full bg-rose-deep/40 blur-3xl transition-transform duration-1000 group-hover:scale-150" />
+              <div className="pointer-events-none absolute -right-16 -top-16 size-64 rounded-full glow [--glow:color-mix(in_oklab,var(--color-rose-deep)_40%,transparent)] transition-transform duration-1000 group-hover:scale-150" />
               <div className="relative flex items-center justify-between">
                 <BowMark tone="blush" className="w-14 transition-transform duration-700 group-hover:-rotate-12" />
                 <span className="grid size-12 place-items-center rounded-full border border-linen/25 transition-colors duration-500 group-hover:bg-linen group-hover:text-cocoa">
